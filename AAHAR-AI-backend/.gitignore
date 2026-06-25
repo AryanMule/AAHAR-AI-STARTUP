@@ -1,0 +1,9 @@
+node_modules/
+*.db-wal
+*.db-shm
+*.db
+*.csv
+*.log
+ml/model/*.joblib
+.env
+docs/

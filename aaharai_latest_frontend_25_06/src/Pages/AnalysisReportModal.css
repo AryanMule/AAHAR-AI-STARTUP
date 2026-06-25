@@ -1,0 +1,937 @@
+/* ===========================================================================
+   AAHAR-AI — User Analysis Report CSS
+   =========================================================================== */
+
+/* Modal Backdrop */
+.report-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(4, 8, 6, 0.85);
+  backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: reportFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Modal Content Container */
+.report-modal {
+  background: #0b130e;
+  border: 1px solid rgba(74, 222, 128, 0.15);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 1100px;
+  height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8),
+              0 0 40px rgba(16, 185, 129, 0.05);
+  overflow: hidden;
+  animation: reportScaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Header */
+.report-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.report-title-area h2 {
+  font-family: 'Outfit', 'Inter', sans-serif;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.5px;
+}
+
+.report-subtitle {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  margin: 0;
+}
+
+.report-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: #10b981;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.report-badge-dot {
+  width: 6px;
+  height: 6px;
+  background: #10b981;
+  border-radius: 50%;
+  animation: reportGlow 1.5s infinite alternate;
+}
+
+/* Buttons */
+.report-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.report-print-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+.report-print-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  filter: brightness(1.1);
+}
+
+.report-close-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.report-close-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+/* Body Content */
+.report-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Scrollbar Customization */
+.report-body::-webkit-scrollbar {
+  width: 8px;
+}
+.report-body::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+.report-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+.report-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Metric Cards */
+.report-section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.report-stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: transform 0.2s;
+}
+
+.report-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(74, 222, 128, 0.15);
+}
+
+.stat-icon {
+  font-size: 28px;
+  background: rgba(255, 255, 255, 0.04);
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-val {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.stat-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Diagnostic Layout Cards */
+.report-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 20px;
+}
+
+.report-layout-grid.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+}
+
+.report-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.report-card h3 {
+  font-family: 'Outfit', sans-serif;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+.card-desc {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  margin: 0 0 20px 0;
+}
+
+.report-card.full-width {
+  grid-column: 1 / -1;
+}
+
+/* Donut Chart */
+.donut-chart-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.donut-chart-svg {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.chart-center-val {
+  font-size: 18px;
+  font-weight: 800;
+  fill: #ffffff;
+}
+
+.chart-center-lbl {
+  font-size: 6px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  fill: rgba(255, 255, 255, 0.4);
+}
+
+.donut-segment {
+  transform-origin: center;
+  animation: donutFill 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.legend-color.safe { background: #10b981; }
+.legend-color.caution { background: #f59e0b; }
+.legend-color.unsafe { background: #ef4444; }
+
+.legend-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Trend Line Chart */
+.trend-chart-container {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.trend-node {
+  transition: r 0.2s, stroke-width 0.2s;
+  cursor: pointer;
+}
+
+.trend-node:hover {
+  r: 7;
+  stroke-width: 3.5px;
+}
+
+.no-trend-data {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  width: 100%;
+}
+
+/* Allergen Bars */
+.allergens-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.allergen-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.allergen-bar-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.allergen-bar-name {
+  color: #ffffff;
+}
+
+.allergen-bar-count {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.allergen-bar-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.allergen-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #10b981, #059669);
+  animation: barSlide 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Active Profile Check */
+.health-config-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.config-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.config-block-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.5px;
+}
+
+.config-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.config-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+
+.config-badge.badge-high {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.25);
+  color: #ef4444;
+}
+
+.config-badge.badge-medium {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.25);
+  color: #f59e0b;
+}
+
+.config-badge.badge-low {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.25);
+  color: #3b82f6;
+}
+
+.config-badge.badge-diet {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.25);
+  color: #10b981;
+  text-transform: capitalize;
+}
+
+.config-badge.badge-medical {
+  background: rgba(192, 132, 252, 0.08);
+  border-color: rgba(192, 132, 252, 0.25);
+  color: #c084fc;
+  text-transform: capitalize;
+}
+
+.config-no-data {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+}
+
+/* Personalized Insights List */
+.insights-vertical-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.insight-card-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid;
+}
+
+.insight-card-icon {
+  font-size: 20px;
+  display: flex;
+  align-items: flex-start;
+  margin-top: 2px;
+}
+
+.insight-card-details h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+
+.insight-card-details p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.insight-card-item.ins-success {
+  background: rgba(16, 185, 129, 0.04);
+  border-color: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.insight-card-item.ins-warning {
+  background: rgba(245, 158, 11, 0.04);
+  border-color: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.insight-card-item.ins-danger {
+  background: rgba(239, 68, 68, 0.04);
+  border-color: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.insight-card-item.ins-info {
+  background: rgba(59, 130, 246, 0.04);
+  border-color: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
+
+/* Emergency Contacts */
+.emergency-banner {
+  background: rgba(239, 68, 68, 0.03);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.emergency-icon {
+  font-size: 32px;
+}
+
+.emergency-details h3 {
+  color: #ef4444;
+  margin-bottom: 6px;
+}
+
+.emergency-details p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  margin: 0 0 16px 0;
+}
+
+.emergency-contact-card {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.1);
+  padding: 12px 16px;
+  border-radius: 8px;
+  width: fit-content;
+}
+
+.phone-link {
+  color: #ef4444;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.phone-link:hover {
+  text-decoration: underline;
+}
+
+/* Scan History Table */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.scans-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.scans-table th {
+  padding: 12px 16px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.scans-table td {
+  padding: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.scans-table tr:hover td {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+.table-summary {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.table-badge.badge-safe {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.table-badge.badge-caution {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.table-badge.badge-unsafe {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.table-empty {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+  padding: 32px !important;
+}
+
+/* Animations */
+@keyframes reportFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes reportScaleIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes reportGlow {
+  from { box-shadow: 0 0 2px #10b981; opacity: 0.6; }
+  to { box-shadow: 0 0 12px #10b981; opacity: 1; }
+}
+
+@keyframes donutFill {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes barSlide {
+  from { transform: scaleX(0); transform-origin: left; }
+  to { transform: scaleX(1); transform-origin: left; }
+}
+
+/* Print Only Class */
+.print-only {
+  display: none;
+}
+
+/* ===========================================================================
+   Print Media Styles (window.print() targeting)
+   =========================================================================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .report-overlay {
+    position: absolute;
+    inset: 0;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0;
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  .report-modal {
+    visibility: visible;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0b130e !important;
+    overflow: visible !important;
+    display: block;
+  }
+
+  .report-body * {
+    visibility: visible;
+  }
+
+  .report-body {
+    padding: 0;
+    gap: 20px;
+    overflow: visible;
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    visibility: visible;
+  }
+
+  /* Print Header styling */
+  .print-header {
+    border-bottom: 2px solid #0b130e;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+
+  .print-logo {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #10b981;
+    margin-bottom: 8px;
+    visibility: visible;
+  }
+
+  .print-header h1 {
+    font-size: 24px;
+    color: #0b130e;
+    margin: 0 0 12px 0;
+    visibility: visible;
+  }
+
+  .print-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+    color: #333333;
+    visibility: visible;
+  }
+
+  /* Diagnostic Grid */
+  .report-section-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 12px;
+  }
+
+  .report-stat-card {
+    background: #f4f6f5 !important;
+    border: 1px solid #dddddd !important;
+    color: #0b130e !important;
+    padding: 10px 12px !important;
+  }
+
+  .stat-icon {
+    display: none !important;
+  }
+
+  .stat-val {
+    color: #0b130e !important;
+    font-size: 18px !important;
+  }
+
+  .stat-lbl {
+    color: #666666 !important;
+  }
+
+  /* Charts */
+  .report-layout-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+  }
+
+  .report-card {
+    background: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    color: #0b130e !important;
+    page-break-inside: avoid;
+  }
+
+  .report-card h3 {
+    color: #0b130e !important;
+  }
+
+  .card-desc {
+    color: #666666 !important;
+  }
+
+  /* SVG in Print */
+  .donut-chart-svg circle {
+    stroke-opacity: 1 !important;
+  }
+  
+  .chart-center-val {
+    fill: #0b130e !important;
+  }
+
+  .chart-center-lbl {
+    fill: #666666 !important;
+  }
+
+  .legend-label {
+    color: #0b130e !important;
+  }
+
+  .trend-chart-container svg {
+    border: 1px solid #eeeeee;
+  }
+
+  .allergen-bar-name {
+    color: #0b130e !important;
+  }
+
+  .allergen-bar-count {
+    color: #666666 !important;
+  }
+
+  .allergen-bar-track {
+    background: #eeeeee !important;
+    border: 1px solid #cccccc;
+  }
+
+  /* Badges */
+  .config-badge {
+    background: #f4f6f5 !important;
+    border-color: #cccccc !important;
+    color: #0b130e !important;
+  }
+
+  /* Insights */
+  .insight-card-item {
+    page-break-inside: avoid;
+    border-color: #cccccc !important;
+  }
+  
+  .insight-card-details p {
+    color: #333333 !important;
+  }
+
+  .insight-card-item.ins-success { background: #e6f7f0 !important; color: #0e8f63 !important; }
+  .insight-card-item.ins-warning { background: #fffbeb !important; color: #b45309 !important; }
+  .insight-card-item.ins-danger { background: #fef2f2 !important; color: #b91c1c !important; }
+  .insight-card-item.ins-info { background: #eff6ff !important; color: #1d4ed8 !important; }
+
+  /* Emergency Protocol */
+  .emergency-banner {
+    background: #fef2f2 !important;
+    border: 2px solid #ef4444 !important;
+    color: #000000 !important;
+    page-break-inside: avoid;
+  }
+
+  .emergency-details h3 {
+    color: #b91c1c !important;
+  }
+
+  .emergency-details p {
+    color: #333333 !important;
+  }
+
+  .emergency-contact-card {
+    background: #ffffff !important;
+    border-color: #ffcccc !important;
+    color: #000000 !important;
+  }
+
+  /* Scans Table */
+  .scans-table th {
+    color: #000000 !important;
+    border-bottom: 2px solid #000000 !important;
+  }
+
+  .scans-table td {
+    color: #333333 !important;
+    border-bottom: 1px solid #cccccc !important;
+  }
+
+  .table-badge.badge-safe { background: #e6f7f0 !important; color: #0e8f63 !important; border: 1px solid #0e8f63; }
+  .table-badge.badge-caution { background: #fffbeb !important; color: #b45309 !important; border: 1px solid #b45309; }
+  .table-badge.badge-unsafe { background: #fef2f2 !important; color: #b91c1c !important; border: 1px solid #b91c1c; }
+
+  /* Print Footer */
+  .print-footer {
+    display: block !important;
+    visibility: visible;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    border-top: 1px solid #dddddd;
+    padding-top: 8px;
+    font-size: 10px;
+    color: #777777;
+    text-align: center;
+  }
+}
+
+/* ===========================================================================
+   Responsive Mobile Adjustments
+   =========================================================================== */
+@media (max-width: 768px) {
+  .report-modal {
+    height: 95vh;
+    border-radius: 16px;
+  }
+
+  .report-header {
+    padding: 16px 20px;
+  }
+
+  .report-title-area h2 {
+    font-size: 20px;
+  }
+
+  .report-body {
+    padding: 20px;
+  }
+
+  .report-layout-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .donut-chart-container {
+    flex-direction: column;
+  }
+
+  .emergency-banner {
+    flex-direction: column;
+  }
+
+  .emergency-contact-card {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+}

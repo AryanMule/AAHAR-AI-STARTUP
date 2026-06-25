@@ -1,0 +1,43 @@
+# Dependency directories
+node_modules/
+**/node_modules/
+
+# Environment configurations & secret keys
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+**/.env.*
+!**/.env.example
+
+# Large machine learning binary files (like the 800+ MB allergen_classifier.joblib)
+*.joblib
+*.pkl
+ml/model/*.joblib
+**/ml/model/*.joblib
+
+# Build and production output directories
+dist/
+**/dist/
+dist-ssr/
+**/dist-ssr/
+
+# Local databases, temp files, and logs
+*.db
+*.db-wal
+*.db-shm
+*.log
+logs/
+**/logs/
+
+# IDE/Editor configurations
+.vscode/
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

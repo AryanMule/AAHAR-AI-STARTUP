@@ -1,0 +1,479 @@
+/* ════════════════════════════════════════════
+   ADMIN PANEL DASHBOARD STYLES
+   ════════════════════════════════════════════ */
+
+/* Modal Backdrop Blur */
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Modal Content Box */
+.admin-modal {
+  width: 100%;
+  max-width: 680px;
+  background: #0b130e; /* Deep forest slate */
+  border: 1px solid rgba(74, 222, 128, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7),
+              0 0 40px rgba(16, 185, 129, 0.08);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+  color: #f1f5f9;
+  transform: scale(0.95) translateY(20px);
+  animation: scaleUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Entrance Animations */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+@keyframes scaleUp {
+  to {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Header Section */
+.admin-header {
+  padding: 24px 28px 20px;
+  background: linear-gradient(135deg, #091a12, #0b130e);
+  border-bottom: 1px solid rgba(74, 222, 128, 0.1);
+  position: relative;
+}
+
+.admin-header h2 {
+  font-family: "Inter Tight", "Outfit", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.5px;
+}
+
+.admin-header .admin-subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4px;
+}
+
+.admin-close-btn {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-close-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+/* Tab Navigation Menu */
+.admin-tabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 4px;
+  gap: 4px;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.1);
+}
+
+.admin-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: "Inter", sans-serif;
+}
+
+.admin-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: #ffffff;
+}
+
+.admin-tab-btn.active {
+  background: rgba(16, 185, 129, 0.12);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+}
+
+/* Content Body */
+.admin-body {
+  padding: 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Login Gate Section */
+.admin-login-card {
+  max-width: 380px;
+  margin: 20px auto;
+  text-align: center;
+  animation: slideUp 0.5s ease;
+}
+
+.admin-login-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.admin-login-card .section-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 20px;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Form Styling */
+.admin-input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.admin-input-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(74, 222, 128, 0.85);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.admin-text-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1.5px solid rgba(74, 222, 128, 0.15);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.admin-text-input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.15);
+}
+
+.admin-error-text {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 8px;
+  text-align: left;
+}
+
+/* Key Setup Row */
+.api-key-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.api-key-toggle {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid rgba(74, 222, 128, 0.15);
+  border-radius: 10px;
+  width: 44px;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.api-key-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
+.api-key-status {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Statistics Grid Card Dashboard */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-stat-card {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1.5px solid rgba(74, 222, 128, 0.08);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.admin-stat-card:hover {
+  border-color: rgba(74, 222, 128, 0.25);
+  transform: translateY(-2px);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.admin-stat-card.accent-card {
+  border-color: rgba(74, 222, 128, 0.25);
+  background: rgba(16, 185, 129, 0.03);
+}
+
+.admin-stat-card.accent-card:hover {
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.stat-icon {
+  font-size: 20px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.stat-val {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  font-family: "Inter Tight", sans-serif;
+  margin-bottom: 4px;
+}
+
+.admin-stat-card.accent-card .stat-val {
+  color: #4ade80;
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.25);
+}
+
+.stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Console logs box */
+.admin-console-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(74, 222, 128, 0.85);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.admin-console-box {
+  background: #020603; /* Pure solid black green-cast */
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.9);
+  margin-top: 16px;
+}
+
+.console-header {
+  background: #09100c;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.console-title-text {
+  font-family: monospace;
+  font-size: 11px;
+  color: #4ade80;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.console-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.console-dot.active {
+  animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+
+.console-pre {
+  margin: 0;
+  padding: 16px;
+  max-height: 180px;
+  overflow-y: auto;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a7f3d0;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Action button rows */
+.retrain-action-row {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.retrain-status-msg {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Action Buttons */
+.admin-primary-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Inter", sans-serif;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+}
+
+.admin-primary-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+.admin-primary-btn:disabled {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.admin-secondary-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: "Inter", sans-serif;
+}
+
+.admin-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Spinner */
+.retrain-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Modal Footer styling */
+.admin-footer {
+  padding: 20px 28px;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid rgba(74, 222, 128, 0.1);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Media Query responsiveness */
+@media (max-width: 600px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .retrain-action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .retrain-status-msg {
+    text-align: center;
+    justify-content: center;
+  }
+}

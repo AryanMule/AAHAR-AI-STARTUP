@@ -1,0 +1,368 @@
+
+/* ═══════════════════════════════════════════════════════════
+   AAHAR AI — Professional Loading Screen
+═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Inter+Tight:wght@700;800;900&display=swap');
+
+/* Root overlay — full screen, on top of everything */
+.ls-root {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #060e06;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Exit animation — slide up and fade */
+.ls-exit {
+  opacity: 0;
+  transform: translateY(-30px);
+  pointer-events: none;
+}
+
+/* ── MESH BACKGROUND ── */
+.ls-mesh {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(34, 197, 94, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 70%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(22, 101, 52, 0.06) 0%, transparent 70%);
+  animation: meshShift 10s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes meshShift {
+  from { transform: scale(1) rotate(0deg); }
+  to   { transform: scale(1.08) rotate(2deg); }
+}
+
+/* ── AMBIENT BLOBS ── */
+.ls-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.ls-blob-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.16) 0%, transparent 65%);
+  top: -120px; left: -120px;
+  animation: lsBlobMove1 12s ease-in-out infinite alternate;
+}
+
+.ls-blob-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 65%);
+  bottom: -80px; right: -80px;
+  animation: lsBlobMove2 9s ease-in-out infinite alternate;
+}
+
+.ls-blob-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.07) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: lsBlobMove3 14s ease-in-out infinite alternate;
+}
+
+@keyframes lsBlobMove1 { from { transform: translate(0,0) scale(1); }   to { transform: translate(60px, 40px) scale(1.15); } }
+@keyframes lsBlobMove2 { from { transform: translate(0,0) scale(1); }   to { transform: translate(-40px,-50px) scale(1.1); } }
+@keyframes lsBlobMove3 { from { transform: translate(-50%,-50%) scale(1); } to { transform: translate(-45%,-55%) scale(1.2); } }
+
+/* ── PARTICLES ── */
+.ls-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ls-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.5);
+  animation: lsParticleFloat 5s ease-in-out infinite;
+}
+
+@keyframes lsParticleFloat {
+  0%, 100% { transform: translateY(0)  scale(1);   opacity: 0.3; }
+  50%       { transform: translateY(-20px) scale(1.5); opacity: 0.7; }
+}
+
+/* ── CENTER CARD ── */
+.ls-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: 10;
+  padding: 3rem 3.5rem 2.5rem;
+  background: rgba(12, 22, 12, 0.7);
+  border: 1px solid rgba(74, 222, 128, 0.12);
+  border-radius: 28px;
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(74, 222, 128, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  animation: cardReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  min-width: 340px;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Card success pulse */
+.ls-card-done {
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(74, 222, 128, 0.15),
+    0 0 0 1px rgba(74, 222, 128, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition: box-shadow 0.5s ease;
+}
+
+/* Scan beam across card */
+.ls-card-scanbeam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(74, 222, 128, 0.5) 20%,
+    rgba(74, 222, 128, 0.9) 50%,
+    rgba(74, 222, 128, 0.5) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px 3px rgba(74, 222, 128, 0.3);
+  pointer-events: none;
+  transition: top 0.016s linear;
+  z-index: 20;
+}
+
+/* ── LOGO RING SYSTEM ── */
+.ls-logo-ring {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.ls-ring {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.ls-ring-outer {
+  width: 100px;
+  height: 100px;
+  border-width: 1.5px;
+  border-top-color: rgba(74, 222, 128, 0.6);
+  border-right-color: rgba(74, 222, 128, 0.2);
+  animation: spinCW 3s linear infinite;
+}
+
+.ls-ring-middle {
+  width: 76px;
+  height: 76px;
+  border-width: 1.5px;
+  border-bottom-color: rgba(34, 197, 94, 0.5);
+  border-left-color: rgba(34, 197, 94, 0.15);
+  animation: spinCCW 2s linear infinite;
+}
+
+.ls-ring-inner {
+  width: 54px;
+  height: 54px;
+  border-width: 1.5px;
+  border-top-color: rgba(16, 185, 129, 0.7);
+  border-right-color: rgba(16, 185, 129, 0.2);
+  animation: spinCW 1.5s linear infinite;
+}
+
+@keyframes spinCW  { from { transform: rotate(0deg); }   to { transform: rotate(360deg); } }
+@keyframes spinCCW { from { transform: rotate(0deg); }   to { transform: rotate(-360deg); } }
+
+/* Inner logo */
+.ls-logo-center {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, #0f2e14, #1a4a22);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  box-shadow: 0 0 24px rgba(74, 222, 128, 0.2);
+}
+
+.ls-logo-icon {
+  font-size: 20px;
+  animation: logoBreathe 3s ease-in-out infinite;
+}
+
+@keyframes logoBreathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.12); }
+}
+
+.ls-logo-dot {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  background: #4ade80;
+  border-radius: 50%;
+  border: 1.5px solid #060e06;
+  animation: dotPing 2s ease-in-out infinite;
+}
+
+@keyframes dotPing {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
+  60%       { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+}
+
+/* ── BRAND TEXT ── */
+.ls-brand {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-top: 0.25rem;
+}
+
+.ls-brand-main {
+  color: #e8f5e2;
+}
+
+.ls-brand-sub {
+  color: #4ade80;
+}
+
+.ls-tagline {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(180, 220, 180, 0.5);
+  text-transform: uppercase;
+}
+
+/* ── PROGRESS BAR ── */
+.ls-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.ls-progress-track {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  overflow: visible;
+  position: relative;
+}
+
+.ls-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #166534, #22c55e, #4ade80);
+  border-radius: 10px;
+  transition: width 0.2s ease;
+  position: relative;
+}
+
+/* Glowing leading edge */
+.ls-progress-glow {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 12px;
+  height: 12px;
+  background: #4ade80;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 4px rgba(74, 222, 128, 0.7);
+  transition: left 0.2s ease;
+  pointer-events: none;
+}
+
+.ls-progress-pct {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4ade80;
+  min-width: 28px;
+  text-align: right;
+  font-family: 'Inter', monospace;
+}
+
+/* ── STATUS TEXT ── */
+.ls-status {
+  font-size: 12px;
+  color: rgba(180, 220, 180, 0.7);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-align: center;
+  min-height: 18px;
+  animation: statusFade 0.4s ease-in-out;
+}
+
+@keyframes statusFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── LOADING DOTS ── */
+.ls-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: -0.25rem;
+}
+
+.ls-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.5);
+  animation: lsDotBounce 1s ease-in-out infinite;
+}
+
+@keyframes lsDotBounce {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.3; }
+  40%            { transform: scale(1.2); opacity: 1; }
+}
+
+/* ── WATERMARK ── */
+.ls-watermark {
+  position: absolute;
+  bottom: 2rem;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(74, 222, 128, 0.2);
+  text-transform: uppercase;
+  font-weight: 500;
+}

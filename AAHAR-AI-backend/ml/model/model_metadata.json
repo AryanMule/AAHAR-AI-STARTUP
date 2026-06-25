@@ -1,0 +1,85 @@
+{
+  "model_type": "MultiOutputClassifier(MLPClassifier)",
+  "architecture": "512 \u2192 256 \u2192 128 \u2192 9 (sigmoid)",
+  "tfidf_features": 10000,
+  "ngram_range": "(1, 2)",
+  "labels": [
+    "milk",
+    "eggs",
+    "peanuts",
+    "tree_nuts",
+    "wheat",
+    "soy",
+    "fish",
+    "shellfish",
+    "sesame"
+  ],
+  "n_labels": 9,
+  "per_label_metrics": {
+    "milk": {
+      "precision": 0.9282,
+      "recall": 0.9176,
+      "f1": 0.9229,
+      "support": 352
+    },
+    "eggs": {
+      "precision": 0.9953,
+      "recall": 0.964,
+      "f1": 0.9794,
+      "support": 222
+    },
+    "peanuts": {
+      "precision": 1.0,
+      "recall": 0.9785,
+      "f1": 0.9891,
+      "support": 186
+    },
+    "tree_nuts": {
+      "precision": 0.993,
+      "recall": 0.9404,
+      "f1": 0.966,
+      "support": 151
+    },
+    "wheat": {
+      "precision": 0.9919,
+      "recall": 0.9506,
+      "f1": 0.9708,
+      "support": 385
+    },
+    "soy": {
+      "precision": 0.9941,
+      "recall": 0.9853,
+      "f1": 0.9897,
+      "support": 340
+    },
+    "fish": {
+      "precision": 1.0,
+      "recall": 0.7905,
+      "f1": 0.883,
+      "support": 105
+    },
+    "shellfish": {
+      "precision": 1.0,
+      "recall": 0.8851,
+      "f1": 0.939,
+      "support": 87
+    },
+    "sesame": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 137
+    }
+  },
+  "overall_metrics": {
+    "hamming_loss": 0.017,
+    "subset_accuracy": 0.8611,
+    "macro_precision": 0.9892,
+    "macro_recall": 0.9347,
+    "macro_f1": 0.96,
+    "micro_f1": 0.9642
+  },
+  "trained_at": "2026-06-23T23:45:25.282870",
+  "framework": "scikit-learn",
+  "python_version": "3.12"
+}

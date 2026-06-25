@@ -1,0 +1,486 @@
+/* ============================================================
+   AAHAR-AI Onboarding — Fluid Application-Level View Layout
+   ============================================================ */
+
+:root {
+    --ob-bg: #F8FAF7;
+  --ob-surface: #FFFFFF;
+
+  --ob-primary: #67C23A;
+  --ob-primary-hover: #4E9F2D;
+
+  --ob-text-main: #18181B;
+  --ob-text-muted: #71717A;
+
+  --ob-border: #E4E4E7;
+}
+
+/* Global Reset Frame */
+.ob-layout-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--ob-bg);
+  color: var(--ob-text-main);
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  padding-top: 70px;     /* Offset for the sticky header navigation layer */
+  padding-bottom: 90px;  /* Offset for fixed interactive control deck */
+  box-sizing: border-box;
+}
+
+/* ---------- Sticky Navigation Bar ---------- */
+.ob-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ob-border);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.ob-nav-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ob-brand {
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: -0.5px;
+  color: var(--ob-primary);
+}
+
+.ob-progress-track {
+  flex: 1;
+  max-width: 300px;
+  height: 6px;
+  background: var(--ob-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0 20px;
+}
+
+.ob-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7BCB45, #7BCB45);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ob-step-counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ob-text-muted);
+}
+
+/* ---------- View Frame Container ---------- */
+.ob-main-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  box-sizing: border-box;
+  flex-grow: 1;
+}
+
+.ob-view-panel {
+  animation: obPanelSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes obPanelSlideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ob-panel-header {
+  margin-bottom: 36px;
+}
+
+.ob-panel-header h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 8px;
+}
+
+.ob-panel-header p {
+  color: var(--ob-text-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ob-subtitle-tag {
+  font-size: 0.9rem;
+  opacity: 0.5;
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+/* ---------- Common Section Sub-Blocks ---------- */
+.ob-block-section {
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 32px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.ob-section-heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ob-text-muted);
+  margin-bottom: 16px;
+}
+
+/* ---------- Adaptive Content Grid (Step 1) ---------- */
+.ob-grid-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ob-card-item {
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.ob-card-item:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-2px);
+}
+
+.ob-card-item.selected {
+  border-color: var(--ob-primary);
+  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.08);
+}
+
+.ob-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.ob-card-emoji {
+  font-size: 1.5rem;
+}
+
+.ob-card-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
+.ob-custom-checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--ob-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: transparent;
+  transition: all 0.15s ease;
+}
+
+.ob-card-item.selected .ob-custom-checkbox {
+  background: var(--ob-primary);
+  border-color: var(--ob-primary);
+  color: #ffffff;
+}
+
+/* ---------- Nested Internal Severity Panel ---------- */
+.ob-nested-severity {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--ob-border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ob-sev-tab {
+  border: 1px solid var(--ob-border);
+  background: var(--ob-bg);
+  padding: 6px 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--ob-text-muted);
+  transition: all 0.15s ease;
+}
+
+.ob-sev-tab:hover {
+  background: var(--ob-border);
+}
+
+.ob-sev-tab.active {
+  background: var(--ob-text-main);
+  color: #ffffff;
+  border-color: var(--ob-text-main);
+}
+
+/* ---------- Form Elements & Rows ---------- */
+.ob-input-group {
+  display: flex;
+  gap: 12px;
+}
+
+.ob-text-field {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--ob-border);
+  background: var(--ob-bg);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.ob-text-field:focus {
+  border-color: var(--ob-primary);
+  background: var(--ob-surface);
+}
+
+.ob-action-btn-black {
+  padding: 0 24px;
+  background: var(--ob-text-main);
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.ob-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ---------- Tags & Active Chips ---------- */
+.ob-tags-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ob-tag {
+  background: var(--ob-text-main);
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.ob-tag-remove {
+  opacity: 0.6;
+  font-size: 1.1rem;
+  line-height: 0;
+}
+
+.ob-choice-chip {
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ob-text-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ob-choice-chip:hover {
+  background: var(--ob-bg);
+  border-color: #cbd5e1;
+}
+
+.ob-choice-chip.active {
+  background: var(--ob-primary);
+  color: #ffffff;
+  border-color: var(--ob-primary);
+}
+
+/* ---------- Vertical Row Cards (Step 2) ---------- */
+.ob-vertical-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ob-row-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--ob-border);
+  background: var(--ob-bg);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ob-row-option:hover {
+  border-color: #cbd5e1;
+}
+
+.ob-row-option.selected {
+  background: var(--ob-surface);
+  border-color: var(--ob-primary);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.05);
+}
+
+.ob-row-icon {
+  font-size: 1.5rem;
+  margin-top: 2px;
+}
+
+.ob-row-details strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+.ob-row-details p {
+  font-size: 0.85rem;
+  color: var(--ob-text-muted);
+  margin: 0;
+}
+
+/* ---------- Split Tabs Grid ---------- */
+.ob-split-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ob-split-tab {
+  padding: 14px;
+  background: var(--ob-bg);
+  border: 1px solid var(--ob-border);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ob-text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ob-split-tab.active {
+  background: var(--ob-surface);
+  border-color: var(--ob-primary);
+  color: var(--ob-primary);
+  box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.05);
+}
+
+/* ---------- Fixed Bottom Action Bar ---------- */
+.ob-control-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 85px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--ob-border);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+.ob-footer-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ob-nav-btn {
+  background: transparent;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 8px;
+  color: var(--ob-text-muted);
+  transition: all 0.15s ease;
+}
+
+.ob-nav-btn:hover {
+  color: var(--ob-text-main);
+  background: var(--ob-bg);
+}
+
+.ob-action-cluster {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ob-prime-btn {
+  padding: 12px 28px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #7BCB45 0%, #7BCB45 100%);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ob-prime-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(8, 49, 2, 0.4);
+}
+
+/* ---------- Fluid Responsive Breakdown Rules ---------- */
+@media (max-width: 768px) {
+  .ob-grid-selection {
+    grid-template-columns: 1fr;
+  }
+  .ob-form-row {
+    grid-template-columns: 1fr;
+  }
+  .ob-split-tabs {
+    grid-template-columns: 1fr;
+  }
+  .ob-skip-action {
+    display: none; /* Hide explicit skip labels on narrow screens to make room for main action */
+  }
+}
